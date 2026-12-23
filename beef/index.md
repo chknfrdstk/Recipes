@@ -1,6 +1,6 @@
 # Beef Recipes
 
-23 recipes.
+24 recipes.
 
 {% include search-box.html %}
 
@@ -25,6 +25,7 @@
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/beef/sizzling-chinese-pepper-steak-with-onions.html"><img src="images/sizzling-chinese-pepper-steak-with-onions.jpg" alt="Sizzling Chinese Pepper Steak with Onions"><span class="recipe-title">Sizzling Chinese Pepper Steak with Onions</span></a></div>
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/beef/smokey-jalapeno-popper-meatloaf-with-creamy-ranch-drizzle.html"><img src="images/smokey-jalapeno-popper-meatloaf-with-creamy-ranch-drizzle.jpg" alt="Smokey Jalapeño  Popper Meatloaf with Creamy Ranch Drizzle"><span class="recipe-title">Smokey Jalapeño  Popper Meatloaf with Creamy Ranch Drizzle</span></a></div>
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/beef/stuffed-cabbage-rolls-with-ground-beef-and-rice.html"><img src="images/stuffed-cabbage-rolls-with-ground-beef-and-rice.jpg" alt="Stuffed Cabbage Rolls With Ground Beef and Rice"><span class="recipe-title">Stuffed Cabbage Rolls With Ground Beef and Rice</span></a></div>
+<div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/beef/stuffed-jalapeno-tacos.html"><img src="images/stuffed-jalapeno-tacos.jpg" alt="Stuffed Jalapeño Tacos"><span class="recipe-title">Stuffed Jalapeño Tacos</span></a></div>
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/beef/teriyaki-beef-broccoli-and-mushroom-bowl-with-ginger-aioli.html"><img src="images/teriyaki-beef-broccoli-and-mushroom-bowl-with-ginger-aioli.jpg" alt="Teriyaki Beef, Broccoli, and Mushroom Bowl with Ginger Aioli"><span class="recipe-title">Teriyaki Beef, Broccoli, and Mushroom Bowl with Ginger Aioli</span></a></div>
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/beef/vietnamese-lemongrass-beef.html"><img src="images/vietnamese-lemongrass-beef.jpg" alt="Vietnamese Lemongrass Beef"><span class="recipe-title">Vietnamese Lemongrass Beef</span></a></div>
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/beef/warm-taco-slaw.html"><img src="images/warm-taco-slaw.jpg" alt="Warm Taco Slaw"><span class="recipe-title">Warm Taco Slaw</span></a></div>

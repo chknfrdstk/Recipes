@@ -2,6 +2,14 @@
 
 Recipes change history. Newest first.
 
+### December 23, 2026 — Eight staged recipes, full-text search, duplicate titles fixed
+
+- Added eight staged recipes (collection now 182): Salsa para Tacos; Creamy Tuscan Cabbage Soup with Italian Sausage, Sweet Potato Soup, Egg Roll Soup, and Creamy Mini Meatball Soup; Stuffed Jalapeño Tacos; Bacon-Wrapped Stuffed Chicken Loaf; and Slow Cooker Pork Chile Verde — each with its photo and a card on its section index page.
+- Fuzzy search now covers the entire recipe — title, ingredients, instructions, notes, and source credit — not just name and ingredient. Search-box wording updated to match.
+- Three pairs of recipes that shared one title now carry distinguishing suffixes, and their files and photos were renamed to match (the old page addresses no longer apply): Creamy Spicy Jalapeño Shrimp Soup (Coconut) / (Corn & Cream), Black Pepper Chicken with Mushrooms (Breast) / (Thighs), and Cowboy Butter Chicken Linguine (Sliced) / (Cubed). Section index cards updated to match. The Coconut shrimp soup also got two small fixes: a "lime inice" typo corrected to "lime juice" and its seafood stock line cleaned up.
+- Home page and README counts updated to match (182 total; the README's stale Sides count of 2 corrected to 3).
+- Search index rebuilt (assets/data/recipes.json).
+
 ### November 18, 2026 — Bacon Hot Honey Brussels Sprouts
 
 - Added Bacon Hot Honey Brussels Sprouts to Sides (Sides 2 → 3 recipes, 173 → 174 total), from Sarah Kraffty's Instagram Thanksgiving series; photo from recipedelish.com, credited in the recipe file.

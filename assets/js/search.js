@@ -1,7 +1,9 @@
 // Fuzzy search for the Recipes site. Loads assets/data/recipes.json
-// once, builds a Fuse.js index over titles + normalized ingredient
-// cores, and renders live results as you type. The same JSON powers
-// the fridge matcher and the serving scaler (see DESIGN.md).
+// once, builds a Fuse.js index over titles, normalized ingredient
+// cores, and each recipe's full text (intro, raw ingredient lines,
+// instructions, notes, and source credit), and renders live results
+// as you type. The same JSON powers the fridge matcher and the
+// serving scaler (see DESIGN.md).
 //
 // Loaded site-wide from _layouts/default.html, but does nothing on
 // pages without a #recipe-search box. No login, no tracking —
@@ -70,12 +72,18 @@
     }
     var fuse = new Fuse(recipes, {
       keys: [
-        { name: 'title', weight: 0.65 },
-        { name: 'ingredients.core', weight: 0.35 }
+        { name: 'title', weight: 0.5 },
+        { name: 'ingredients.core', weight: 0.3 },
+        { name: 'search_text', weight: 0.2 }
       ],
       includeScore: true,
-      threshold: 0.35,
+      // Full recipe text needs a slightly tighter threshold than
+      // title-and-ingredients alone, or common words drag in a long
+      // loose tail. ignoreFieldNorm keeps a match in a long
+      // instruction step from being penalized for the step's length.
+      threshold: 0.3,
       ignoreLocation: true,
+      ignoreFieldNorm: true,
       minMatchCharLength: 2
     });
     var timer = null;
@@ -87,7 +95,7 @@
           resultsEl.innerHTML = '';
           return;
         }
-        render(fuse.search(query)); // no limit — show every match, best first
+        render(fuse.search(query));
       }, 150);
     });
   }

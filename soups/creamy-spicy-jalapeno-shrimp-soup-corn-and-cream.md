@@ -1,6 +1,6 @@
-# Creamy Spicy Jalapeño Shrimp Soup
+# Creamy Spicy Jalapeño Shrimp Soup (Corn & Cream)
 
-<img width="600" src="images/creamy-spicy-jalapeno-shrimp-soup-2.jpg" alt="Creamy Spicy Jalapeño Shrimp Soup">
+<img width="600" src="images/creamy-spicy-jalapeno-shrimp-soup-corn-and-cream.jpg" alt="Creamy Spicy Jalapeño Shrimp Soup (Corn & Cream)">
 
 ## Ingredients
 

@@ -1,18 +1,18 @@
 # Recipes
 
-A personal recipe collection in Markdown — 173 recipes, organised by protein, each with a photo. Photos are committed in the repo so they render in Forgejo.
+A personal recipe collection in Markdown — 182 recipes, organised by protein, each with a photo. Photos are committed in the repo so they render in Forgejo.
 
 Live site: https://chknfrdstk.github.io/Recipes/ — Forgejo is home, GitHub is the mirror.
 
 ## Sections
 
-- [Beef](beef/) 🥩 — 23 recipes
-- [Chicken](chicken/) 🍗 — 62 recipes
-- [Pork](pork/) 🐷 — 8 recipes
+- [Beef](beef/) 🥩 — 24 recipes
+- [Chicken](chicken/) 🍗 — 63 recipes
+- [Pork](pork/) 🐷 — 9 recipes
 - [Seafood](seafood/) 🦐 — 14 recipes
-- [Soups](soups/) 🍲 — 43 recipes
-- [Sides](sides/) 🥗 — 2 recipes
-- [Sauce](sauce/) 🫙 — 11 recipes
+- [Soups](soups/) 🍲 — 47 recipes
+- [Sides](sides/) 🥗 — 3 recipes
+- [Sauce](sauce/) 🫙 — 12 recipes
 - [No Meat](no-meat/) 🥦 — 7 recipes
 - [Desserts](desserts/) 🍰 — 3 recipes
 
@@ -53,15 +53,15 @@ Recipes/
 │ │ └── *.png (20 section favicons)
 │ └── js/
 │ └── search.js
-├── beef/ (23 recipes)
+├── beef/ (24 recipes)
 │ ├── README.md
 │ ├── images/
 │ └── *.md
-├── chicken/ (62 recipes)
+├── chicken/ (63 recipes)
 │ ├── README.md
 │ ├── images/
 │ └── *.md
-├── pork/ (8 recipes)
+├── pork/ (9 recipes)
 │ ├── README.md
 │ ├── images/
 │ └── *.md
@@ -69,15 +69,15 @@ Recipes/
 │ ├── README.md
 │ ├── images/
 │ └── *.md
-├── soups/ (43 recipes)
+├── soups/ (47 recipes)
 │ ├── README.md
 │ ├── images/
 │ └── *.md
-├── sides/ (2 recipes)
+├── sides/ (3 recipes)
 │ ├── README.md
 │ ├── images/
 │ └── *.md
-├── sauce/ (11 recipes)
+├── sauce/ (12 recipes)
 │ ├── README.md
 │ ├── images/
 │ └── *.md
