@@ -1,6 +1,6 @@
-# Creamy Spicy Jalapeño Shrimp Soup
+# Creamy Spicy Jalapeño Shrimp Soup (Coconut)
 
-<img width="600" src="images/creamy-spicy-jalapeno-shrimp-soup.jpg" alt="Creamy Spicy Jalapeño Shrimp Soup">
+<img width="600" src="images/creamy-spicy-jalapeno-shrimp-soup-coconut.jpg" alt="Creamy Spicy Jalapeño Shrimp Soup (Coconut)">
 
 ## Ingredients
 
@@ -9,7 +9,7 @@
 - 2 cloves garlic, minced
 - 2 jalapeños, diced (seeds removed for less heat)
 - 1 can (14 oz) coconut milk
-- 2 cups seafood broth (if you can find it) chicken or vegetable broth can be substituted
+- 2 cups seafood stock, or chicken or vegetable stock
 - 1 tsp ground cumin
 - 1 tsp smoked paprika
 - Salt and pepper, to taste
@@ -22,4 +22,4 @@
 3. Stir to combine and bring the mixture to a gentle simmer.
 4. Add the shrimp to the pot and simmer until the shrimp are pink and fully cooked.
 5. Season the soup with salt and pepper to taste. Adjust the heat by adding more jalapeños or a dash of cayenne pepper if desired.
-6. Ladle the soup into bowls and garnish with fresh cilantro, a squeeze of lime inice or sliced jalapeños for an extra kick.
+6. Ladle the soup into bowls and garnish with fresh cilantro, a squeeze of lime juice or sliced jalapeños for an extra kick.

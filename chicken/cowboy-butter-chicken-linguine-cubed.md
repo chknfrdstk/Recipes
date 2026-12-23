@@ -1,6 +1,6 @@
-# Cowboy Butter Chicken Linguine
+# Cowboy Butter Chicken Linguine (Cubed)
 
-<img width="600" src="images/cowboy-butter-chicken-linguine-2.jpg" alt="Cowboy Butter Chicken Linguine">
+<img width="600" src="images/cowboy-butter-chicken-linguine-cubed.jpg" alt="Cowboy Butter Chicken Linguine (Cubed)">
 
 ## Ingredients
 

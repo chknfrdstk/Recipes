@@ -2,9 +2,11 @@
 """Build the recipe search index: assets/data/recipes.json.
 
 Reads every recipe .md file, normalizes each ingredient line into a
-canonical core (plus quantity fields for the serving scaler), and writes
-one JSON index that powers the fuzzy search, the fridge matcher, and the
-serving scaler. See DESIGN.md sections 3-4 and 11.2 for the rules.
+canonical core (plus quantity fields for the serving scaler), keeps the
+recipe's full searchable text (intro, ingredient lines, instructions,
+notes, and source credit), and writes one JSON index that powers the
+fuzzy search, the fridge matcher, and the serving scaler. See DESIGN.md
+sections 3-4 and 11.2 for the rules.
 
 Run from anywhere (paths are resolved relative to this script):
     python3 scripts/build-search-index.py
@@ -302,6 +304,55 @@ def parse_line(raw_line, aliases):
 _UNPARSED_LINES = []
 
 
+def _search_text(text):
+    """Return the recipe's full text as clean, searchable lines.
+
+    Fuzzy search covers the entire recipe, not just its title and
+    normalized ingredient names: intro, raw ingredient lines (with
+    quantities), instructions, notes, and source credit all go in.
+    Markdown and HTML formatting, image tags, and URLs come out.
+    Generic section headings are skipped so a search for
+    "instructions" does not match nearly every recipe, and a
+    "Repo notes" section is working metadata, not recipe text.
+
+    Lines stay separate instead of becoming one long string so
+    Fuse.js can match a typo against the step or note it appears in.
+    """
+    generic_headings = {
+        "ingredients", "instructions", "notes", "tips", "source",
+        "serving", "serving suggestions", "pro tip",
+    }
+    lines = []
+    in_repo_notes = False
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if line.startswith("## "):
+            heading = line[3:].strip()
+            in_repo_notes = heading.lower() == "repo notes"
+            if in_repo_notes or heading.lower() in generic_headings:
+                continue
+            line = heading
+        elif in_repo_notes:
+            continue
+        elif line.startswith("#"):
+            line = line.lstrip("#").strip()
+        if not line or line.startswith("<img"):
+            continue
+        # Keep link text, drop the URL; drop bare URLs and HTML tags.
+        line = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", line)
+        line = re.sub(r"https?://\S+", "", line)
+        line = re.sub(r"<[^>]+>", " ", line)
+        # Drop list markers and Markdown emphasis, keep the words and
+        # quantities themselves.
+        line = re.sub(r"^(?:[-*+]|\d+[.)])\s+", "", line)
+        line = line.replace("**", "").replace("__", "")
+        line = re.sub(r"(?<!\w)[*_`]|[`*_](?!\w)", "", line)
+        line = re.sub(r"\s+", " ", line).strip().rstrip(".")
+        if line:
+            lines.append(line)
+    return lines
+
+
 def parse_recipe(path, aliases):
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
@@ -333,6 +384,7 @@ def parse_recipe(path, aliases):
         "section": rel.parts[0],
         "path": str(rel),
         "ingredients": ingredients,
+        "search_text": _search_text(text),
     }
 
 
@@ -374,6 +426,8 @@ def main():
             print("  %s :: %s" % (path, line))
     once = sorted(c for c, n in cores.items() if n == 1)
     print("recipes: %d" % len(recipes))
+    print("searchable text lines: %d"
+          % sum(len(r["search_text"]) for r in recipes))
     print("ingredient entries: %d" % total)
     print("distinct cores: %d" % len(cores))
     print("cores appearing once: %d (alias candidates)" % len(once))

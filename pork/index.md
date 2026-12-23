@@ -1,6 +1,6 @@
 # Pork Recipes
 
-8 recipes.
+9 recipes.
 
 {% include search-box.html %}
 
@@ -12,6 +12,7 @@
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/pork/jerk-pork-pineapple-salsa-and-coconut-rice-bowls-with-caribbean-aioli.html"><img src="images/jerk-pork-pineapple-salsa-and-coconut-rice-bowls-with-caribbean-aioli.jpg" alt="Jerk Pork, Pineapple Salsa, and Coconut Rice Bowls with Caribbean Aioli"><span class="recipe-title">Jerk Pork, Pineapple Salsa, and Coconut Rice Bowls with Caribbean Aioli</span></a></div>
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/pork/lemon-basil-sausage-bowtie-pasta-with-garlic-ricotta-sauce.html"><img src="images/lemon-basil-sausage-bowtie-pasta-with-garlic-ricotta-sauce.jpg" alt="Lemon Basil Sausage Bowtie Pasta with Garlic Ricotta Sauce"><span class="recipe-title">Lemon Basil Sausage Bowtie Pasta with Garlic Ricotta Sauce</span></a></div>
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/pork/pork-schnitzel-with-dijon-gravy.html"><img src="images/pork-schnitzel-with-dijon-gravy.jpg" alt="Pork Schnitzel with Dijon Gravy"><span class="recipe-title">Pork Schnitzel with Dijon Gravy</span></a></div>
+<div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/pork/slow-cooker-pork-chile-verde.html"><img src="images/slow-cooker-pork-chile-verde.jpg" alt="Slow Cooker Pork Chile Verde"><span class="recipe-title">Slow Cooker Pork Chile Verde</span></a></div>
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/pork/slow-cooker-thai-peanut-pork.html"><img src="images/slow-cooker-thai-peanut-pork.jpg" alt="Slow Cooker Thai Peanut Pork"><span class="recipe-title">Slow Cooker Thai Peanut Pork</span></a></div>
 </div>
 

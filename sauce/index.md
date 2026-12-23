@@ -1,6 +1,6 @@
 # Sauce Recipes
 
-11 recipes.
+12 recipes.
 
 {% include search-box.html %}
 
@@ -13,6 +13,7 @@
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/sauce/korean-sauce.html"><img src="images/korean-sauce.jpg" alt="Korean Sauce"><span class="recipe-title">Korean Sauce</span></a></div>
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/sauce/lemon-herb-aioli.html"><img src="images/lemon-herb-aioli.jpg" alt="Lemon-Herb Aioli"><span class="recipe-title">Lemon-Herb Aioli</span></a></div>
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/sauce/ranch.html"><img src="images/ranch.jpg" alt="Ranch"><span class="recipe-title">Ranch</span></a></div>
+<div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/sauce/salsa-para-tacos.html"><img src="images/salsa-para-tacos.jpg" alt="Salsa para Tacos"><span class="recipe-title">Salsa para Tacos</span></a></div>
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/sauce/vietnamese-fish-sauce-recipe-nuoc-cham.html"><img src="images/vietnamese-fish-sauce-recipe-nuoc-cham.jpg" alt="Vietnamese Fish Sauce Recipe (Nước Chấm)"><span class="recipe-title">Vietnamese Fish Sauce Recipe (Nước Chấm)</span></a></div>
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/sauce/wing-stop-ranch.html"><img src="images/wing-stop-ranch.jpg" alt="Wing Stop Ranch"><span class="recipe-title">Wing Stop Ranch</span></a></div>
 <div class="recipe-card"><a href="https://chknfrdstk.github.io/Recipes/sauce/zesty-chili-lime-marinade.html"><img src="images/zesty-chili-lime-marinade.jpg" alt="Zesty Chili Lime Marinade"><span class="recipe-title">Zesty Chili Lime Marinade</span></a></div>

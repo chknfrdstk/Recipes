@@ -1,6 +1,6 @@
-# Black Pepper Chicken with Mushrooms
+# Black Pepper Chicken with Mushrooms (Breast)
 
-<img width="600" src="images/black-pepper-chicken-with-mushrooms.jpg" alt="Black Pepper Chicken with Mushrooms">
+<img width="600" src="images/black-pepper-chicken-with-mushrooms-breast.jpg" alt="Black Pepper Chicken with Mushrooms (Breast)">
 
 ## Ingredients
 
