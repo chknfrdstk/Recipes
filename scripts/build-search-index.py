@@ -8,6 +8,15 @@ notes, and source credit), and writes one JSON index that powers the
 fuzzy search, the fridge matcher, and the serving scaler. See DESIGN.md
 sections 3-4 and 11.2 for the rules.
 
+It also writes the home page's Recently added include,
+_includes/recently-added.html, from each recipe's first-commit date in
+git history (following renames), newest first, covering the last
+RECENT_DAYS days. The section therefore updates itself on every run —
+no hand-edited cards to forget. A recipe file git has never seen (the
+normal state when this script runs during a push, before the commit)
+counts as added today; after the commit, later runs read the real
+commit date, which is the same day in the usual workflow.
+
 Run from anywhere (paths are resolved relative to this script):
     python3 scripts/build-search-index.py
 
@@ -19,6 +28,8 @@ lines it could not parse. Nothing is silently dropped.
 
 import json
 import re
+import subprocess
+from datetime import date, timedelta
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -26,6 +37,18 @@ SECTIONS = ["beef", "chicken", "pork", "seafood", "soups", "sides",
             "sauce", "no-meat", "desserts"]
 ALIASES_PATH = REPO_ROOT / "scripts" / "aliases.json"
 OUTPUT_PATH = REPO_ROOT / "assets" / "data" / "recipes.json"
+
+# Recently added include (home page). SITE_URL matches the absolute
+# hrefs the hand-written cards used.
+RECENT_OUTPUT_PATH = REPO_ROOT / "_includes" / "recently-added.html"
+SITE_URL = "https://chknfrdstk.github.io/Recipes"
+SECTION_EMOJI = {
+    "beef": "🥩", "chicken": "🍗", "pork": "🐷", "seafood": "🦐",
+    "soups": "🍲", "sides": "🥗", "sauce": "🫙", "no-meat": "🥦",
+    "desserts": "🍰",
+}
+RECENT_DAYS = 30
+RECENT_FALLBACK = 3
 
 # Unicode fractions -> decimal value
 FRACTIONS = {
@@ -388,6 +411,109 @@ def parse_recipe(path, aliases):
     }
 
 
+_GIT_OK = None
+_ADDED_DATE_CACHE = {}
+
+
+def _git_available():
+    """True when REPO_ROOT is inside a git work tree."""
+    global _GIT_OK
+    if _GIT_OK is None:
+        try:
+            out = subprocess.run(
+                ["git", "-C", str(REPO_ROOT), "rev-parse",
+                 "--is-inside-work-tree"],
+                capture_output=True, text=True, timeout=30)
+            _GIT_OK = out.returncode == 0
+        except Exception:
+            _GIT_OK = False
+    return _GIT_OK
+
+
+def _git_added_date(path):
+    """Date the file first entered the repo, following renames.
+
+    The oldest commit that touched the file wins, so a renamed recipe
+    keeps its original added date instead of looking brand new. A file
+    git has never seen — written but not yet committed, the normal
+    state when this script runs during a push — counts as added today;
+    once it is committed, later runs read the real commit date.
+    """
+    key = str(path)
+    if key in _ADDED_DATE_CACHE:
+        return _ADDED_DATE_CACHE[key]
+    added = None
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "log", "--follow",
+             "--format=%cs", "--", key],
+            capture_output=True, text=True, timeout=60)
+        dates = [ln.strip() for ln in out.stdout.splitlines()
+                 if ln.strip()]
+        if dates:
+            added = date.fromisoformat(dates[-1])
+    except Exception:
+        added = None
+    if added is None:
+        added = date.today()
+    _ADDED_DATE_CACHE[key] = added
+    return added
+
+
+def _format_date(d):
+    return "%s %d, %d" % (d.strftime("%B"), d.day, d.year)
+
+
+def _recently_added(recipes):
+    """(recipe, added date) pairs for the Recently added section.
+
+    Newest first; same-day recipes sort by title so the output is
+    stable from run to run. The window is the last RECENT_DAYS days;
+    if nothing qualifies, the newest RECENT_FALLBACK recipes are used
+    so the section never renders empty. Section index pages are not
+    recipes and never appear.
+    """
+    dated = []
+    for recipe in recipes:
+        if Path(recipe["path"]).name in ("index.md", "README.md"):
+            continue
+        if not recipe["ingredients"]:
+            continue
+        added = _git_added_date(REPO_ROOT / recipe["path"])
+        dated.append((recipe, added))
+    dated.sort(key=lambda pair: pair[0]["title"])
+    dated.sort(key=lambda pair: pair[1], reverse=True)
+    cutoff = date.today() - timedelta(days=RECENT_DAYS)
+    recent = [pair for pair in dated if pair[1] >= cutoff]
+    if not recent:
+        recent = dated[:RECENT_FALLBACK]
+    return recent
+
+
+def _write_recently_added(recipes):
+    recent = _recently_added(recipes)
+    cards = []
+    for recipe, added in recent:
+        cards.append(
+            '<div class="card"><a href="%s/%s.html">'
+            '<span class="card-emoji">%s</span>'
+            '<span class="card-title">%s</span>'
+            '<span class="card-count">Added %s</span></a></div>'
+            % (SITE_URL, recipe["slug"],
+               SECTION_EMOJI.get(recipe["section"], ""),
+               recipe["title"], _format_date(added)))
+    block = ('<div class="card-grid">\n\n' + "\n\n".join(cards)
+             + "\n\n</div>\n")
+    RECENT_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    RECENT_OUTPUT_PATH.write_text(block, encoding="utf-8")
+    print("recently added: %d recipes within %d days"
+          % (len(recent), RECENT_DAYS))
+    for recipe, added in recent:
+        print("  recent: %s (%s)" % (recipe["title"],
+                                     _format_date(added)))
+    print("wrote %s" % RECENT_OUTPUT_PATH)
+
+
 def main():
     aliases = {}
     if ALIASES_PATH.exists():
@@ -438,6 +564,12 @@ def main():
     print("empty cores (unparseable): %d" % empty)
     print("entries with no quantity: %d" % no_qty)
     print("wrote %s" % OUTPUT_PATH)
+
+    if _git_available():
+        _write_recently_added(recipes)
+    else:
+        print("WARN: not a git work tree; recently-added include "
+              "left unchanged")
 
 
 if __name__ == "__main__":
